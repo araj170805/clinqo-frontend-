@@ -1,33 +1,22 @@
 # Dependencies
 node_modules/
 
-# Environment variables
+# Environment
 .env
 .env.local
 .env.production
 
-# Build files
+# Next.js
+.next/
+out/
+
+# Build
 dist/
 build/
 
 # Logs
 *.log
-npm-debug.log*
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Python
-__pycache__/
-*.pyc
-venv/
-.venv/
-
-# Secrets
-*.pem
-*.key
