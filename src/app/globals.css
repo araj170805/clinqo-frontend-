@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-ui: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --color-royal: #174a9b;
+  --color-coral: #e66b70;
+  --color-white: #ffffff;
+  --color-lightgrey: #f7f8fa;
+  --color-navy: #101b35;
+  --color-secondary: #697386;
+  --color-border: #e6ecf5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #ffffff;
+  color: #101b35;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+.font-ui {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* Unified Responsive Typography System (Manrope headings + Inter body) */
+.type-hero {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-size: clamp(2.25rem, 4.1vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.type-section {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.type-subsection {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.3125rem, 1.85vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-card {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.0625rem, 1.25vw, 1.22rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+.type-body {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.9375rem, 1vw, 1.03125rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.type-label {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.75rem, 0.8vw, 0.8125rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+/* Exact coral-left and ice-blue-right atmospheric washes (Hero benchmark) */
+.hero-coral-wash {
+  background: radial-gradient(
+    ellipse 62% 72% at 8% 68%,
+    rgba(255, 134, 138, 0.56) 0%,
+    rgba(255, 178, 180, 0.32) 38%,
+    rgba(255, 232, 233, 0.12) 62%,
+    rgba(255, 255, 255, 0) 82%
+  );
+}
+
+.hero-blue-wash {
+  background: radial-gradient(
+    ellipse 62% 72% at 92% 68%,
+    rgba(104, 181, 255, 0.62) 0%,
+    rgba(164, 212, 255, 0.34) 38%,
+    rgba(226, 242, 255, 0.14) 62%,
+    rgba(255, 255, 255, 0) 82%
+  );
+}
+
+.hero-matte-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Consistent Section Atmosphere Variants */
+.section-surface-white {
+  background-color: #ffffff;
+}
+
+.section-surface-ice {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 22%, #f7f8fa 78%, #ffffff 100%);
+}
+
+.aura-coral-soft {
+  background: radial-gradient(
+    ellipse 66% 62% at 12% 50%,
+    rgba(230, 107, 112, 0.18) 0%,
+    rgba(230, 107, 112, 0.06) 46%,
+    rgba(255, 255, 255, 0) 78%
+  );
+}
+
+.aura-blue-soft {
+  background: radial-gradient(
+    ellipse 66% 62% at 88% 50%,
+    rgba(104, 181, 255, 0.22) 0%,
+    rgba(23, 74, 155, 0.06) 46%,
+    rgba(255, 255, 255, 0) 78%
+  );
+}
+
+/* Clean SaaS Card Surface (No excessive gradients or heavy borders) */
+.clinqo-card {
+  background-color: #ffffff;
+  border: 1px solid #e4eaf3;
+  box-shadow:
+    0 10px 28px -16px rgba(16, 27, 53, 0.08),
+    0 1px 3px rgba(16, 27, 53, 0.03);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clinqo-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(23, 74, 155, 0.26);
+  box-shadow:
+    0 20px 44px -18px rgba(23, 74, 155, 0.13),
+    0 4px 12px -4px rgba(16, 27, 53, 0.05);
+}
+
+.shadow-xenity-frame {
+  box-shadow:
+    0 28px 72px -22px rgba(16, 27, 53, 0.11),
+    0 8px 24px -10px rgba(23, 74, 155, 0.07);
+}
+
+.shadow-xenity-pill {
+  box-shadow:
+    0 6px 20px -8px rgba(16, 27, 53, 0.07),
+    0 1px 2px rgba(16, 27, 53, 0.03);
+}
