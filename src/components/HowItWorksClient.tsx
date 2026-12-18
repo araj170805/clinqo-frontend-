@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useInView, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import {
   UserPlus,
   MessageSquare,
@@ -213,12 +213,21 @@ function StepVisual({ visualType }: { visualType: HowItWorksStep["visualType"] }
 
 export function HowItWorksClient() {
   const prefersReducedMotion = useReducedMotion();
+  const diagramRef = useRef<HTMLDivElement>(null);
+  const mobileWorkflowRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
+
+  const isDiagramInView = useInView(diagramRef, { once: false, amount: 0.22 });
+  const isMobileInView = useInView(mobileWorkflowRef, { once: false, amount: 0.12 });
+
   const { scrollYProgress } = useScroll({
     target: timelineRef,
     offset: ["start 0.72", "end 0.78"],
   });
   const spineScaleY = useTransform(scrollYProgress, [0, 1], [0.05, 1]);
+
+  const showDesktop = prefersReducedMotion || isDiagramInView;
+  const showMobile = prefersReducedMotion || isMobileInView;
 
   return (
     <>
@@ -254,14 +263,26 @@ export function HowItWorksClient() {
           </RevealBlock>
         </div>
 
-        {/* Circular / Radial Workflow Diagram (Desktop, replays on viewport entry) */}
-        <div className="relative z-10 mx-auto mt-14 max-w-[1040px] px-4 hidden lg:block">
+        {/* Circular / Radial Workflow Diagram (Desktop: clean static backdrop, choreographed sequential replay) */}
+        <div ref={diagramRef} className="relative z-10 mx-auto mt-14 max-w-[1040px] px-4 hidden lg:block">
           <div className="relative mx-auto h-[520px] w-full rounded-[28px] border border-white/90 bg-white/85 backdrop-blur-xl shadow-xenity-frame overflow-hidden flex items-center justify-center">
             <svg
               viewBox="0 0 1000 520"
               className="absolute inset-0 h-full w-full pointer-events-none"
               aria-hidden="true"
             >
+              {/* Static circular outline surrounding CLINQO CORE (no rotating orbit) */}
+              <circle
+                cx="500"
+                cy="260"
+                r="108"
+                fill="none"
+                stroke="#174A9B"
+                strokeOpacity="0.14"
+                strokeWidth="1.5"
+              />
+
+              {/* 6 Connector Lines drawing outward from center -> respective Step 01..06 */}
               {[
                 "M 500 260 L 500 72",
                 "M 500 260 L 800 130",
@@ -274,49 +295,32 @@ export function HowItWorksClient() {
                   key={d}
                   d={d}
                   stroke={idx % 2 === 0 ? "#174A9B" : "#E66B70"}
-                  strokeOpacity="0.24"
+                  strokeOpacity="0.34"
                   strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                  initial={{ pathLength: prefersReducedMotion ? 1 : 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: false, amount: "some" }}
+                  initial={false}
+                  animate={{ pathLength: showDesktop ? 1 : 0 }}
                   transition={{
-                    duration: 0.7,
-                    delay: 0.08 + idx * 0.06,
+                    duration: prefersReducedMotion ? 0 : 0.65,
+                    delay: prefersReducedMotion || !showDesktop ? 0 : 0.35 + idx * 0.28,
                     ease: SMOOTH_EASE,
                   }}
                 />
               ))}
-
-              <motion.circle
-                cx="500"
-                cy="260"
-                r="175"
-                fill="none"
-                stroke="#E4EAF3"
-                strokeWidth="1.5"
-                strokeDasharray="6 6"
-                animate={prefersReducedMotion ? {} : { rotate: 360 }}
-                style={{ originX: "500px", originY: "260px" }}
-                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-              />
-              <circle
-                cx="500"
-                cy="260"
-                r="108"
-                fill="none"
-                stroke="#174A9B"
-                strokeOpacity="0.14"
-                strokeWidth="1.5"
-              />
             </svg>
 
-            {/* Central ClinQo Core Hub */}
+            {/* 1. Central CLINQO CORE Hub (appears first: 0.7s) */}
             <motion.div
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: false, amount: "some" }}
-              transition={{ duration: 0.55, ease: SMOOTH_EASE }}
+              initial={false}
+              animate={
+                showDesktop
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.9 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.7,
+                delay: 0,
+                ease: SMOOTH_EASE,
+              }}
               className="relative z-10 flex flex-col items-center justify-center h-[132px] w-[132px] rounded-full border border-[#E4EAF3] bg-white shadow-xenity-frame text-center p-4"
             >
               <ClinQoLogo showWordmark={false} size="md" />
@@ -326,7 +330,7 @@ export function HowItWorksClient() {
               <span className="text-[10px] text-[#5B6579]">6-Step Flow</span>
             </motion.div>
 
-            {/* 6 Uniform Radial Step Nodes */}
+            {/* 3..8 Sequential Step 01 -> Step 06 Cards */}
             {HOW_IT_WORKS_PAGE.steps.map((step, i) => {
               const Icon = STEP_ICONS[i];
               const positions = [
@@ -341,19 +345,18 @@ export function HowItWorksClient() {
                 <motion.a
                   key={step.stepNumber}
                   href={`#step-${step.stepNumber}`}
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 1 }
-                      : { opacity: 0, scale: 0.93, y: 12 }
+                  initial={false}
+                  animate={
+                    showDesktop
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: 0, y: 20, scale: 0.96 }
                   }
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: false, amount: "some" }}
                   transition={{
-                    duration: 0.5,
-                    delay: prefersReducedMotion ? 0 : 0.08 + i * 0.07,
+                    duration: prefersReducedMotion ? 0 : 0.6,
+                    delay: prefersReducedMotion || !showDesktop ? 0 : 0.55 + i * 0.28,
                     ease: SMOOTH_EASE,
                   }}
-                  className={`group absolute ${positions[i]} z-20 flex items-center gap-3 rounded-2xl border border-[#E4EAF3] bg-white px-4 py-3 shadow-xenity-pill transition-all duration-300 hover:-translate-y-0.5 hover:border-[#174A9B]/35 w-[272px] min-h-[70px]`}
+                  className={`group absolute ${positions[i]} z-20 flex items-center gap-3 rounded-2xl border border-[#E4EAF3] bg-white px-4 py-3 shadow-xenity-pill transition-colors duration-300 hover:border-[#174A9B]/35 w-[272px] min-h-[70px]`}
                 >
                   <IconTile icon={Icon} interactive={false} />
                   <div className="min-w-0">
@@ -367,6 +370,88 @@ export function HowItWorksClient() {
                 </motion.a>
               );
             })}
+          </div>
+        </div>
+
+        {/* Mobile & Tablet Vertical Sequential Workflow */}
+        <div ref={mobileWorkflowRef} className="relative z-10 mx-auto mt-10 max-w-[540px] px-4 lg:hidden">
+          <div className="rounded-[24px] border border-white/90 bg-white/85 backdrop-blur-xl p-6 shadow-xenity-frame">
+            {/* Central CLINQO CORE Node */}
+            <motion.div
+              initial={false}
+              animate={
+                showMobile
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.9 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.7,
+                ease: SMOOTH_EASE,
+              }}
+              className="mx-auto flex items-center justify-center gap-3 rounded-full border border-[#E4EAF3] bg-white px-5 py-3 shadow-xenity-pill w-fit"
+            >
+              <ClinQoLogo showWordmark={false} size="sm" />
+              <div className="text-left">
+                <span className="block text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#174A9B]">
+                  ClinQo Core
+                </span>
+                <span className="block text-[10px] text-[#5B6579]">6-Step Flow</span>
+              </div>
+            </motion.div>
+
+            {/* Vertical Connected Steps 01 -> 06 */}
+            <div className="relative mt-4 pl-7 space-y-3">
+              <motion.div
+                aria-hidden="true"
+                initial={false}
+                animate={{ scaleY: showMobile ? 1 : 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 1.5,
+                  delay: prefersReducedMotion || !showMobile ? 0 : 0.3,
+                  ease: SMOOTH_EASE,
+                }}
+                style={{ transformOrigin: "top" }}
+                className="absolute left-[11px] top-0 bottom-4 w-[1.5px] bg-gradient-to-b from-[#174A9B] via-[#5B94E5] to-[#E66B70]"
+              />
+
+              {HOW_IT_WORKS_PAGE.steps.map((step, i) => {
+                const Icon = STEP_ICONS[i];
+                return (
+                  <motion.a
+                    key={step.stepNumber}
+                    href={`#step-${step.stepNumber}`}
+                    initial={false}
+                    animate={
+                      showMobile
+                        ? { opacity: 1, y: 0, scale: 1 }
+                        : { opacity: 0, y: 20, scale: 0.96 }
+                    }
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.6,
+                      delay: prefersReducedMotion || !showMobile ? 0 : 0.45 + i * 0.25,
+                      ease: SMOOTH_EASE,
+                    }}
+                    className="relative flex items-center gap-3 rounded-2xl border border-[#E4EAF3] bg-white px-4 py-3 shadow-xenity-pill"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[21px] top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full border-2 border-white ${
+                        i % 2 === 0 ? "bg-[#174A9B]" : "bg-[#E66B70]"
+                      }`}
+                    />
+                    <IconTile icon={Icon} interactive={false} />
+                    <div className="min-w-0">
+                      <span className="block text-[10px] font-bold tracking-[0.06em] text-[#E66B70]">
+                        STEP {step.stepNumber}
+                      </span>
+                      <span className="block text-[12.5px] font-semibold leading-snug text-[#101B35]">
+                        {step.title}
+                      </span>
+                    </div>
+                  </motion.a>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
