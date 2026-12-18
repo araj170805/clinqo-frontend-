@@ -62,6 +62,21 @@ export interface ImpactMetric {
   label: string;
 }
 
+export interface TestimonialItem {
+  id: string;
+  perspective: string;
+  quote: string;
+  authorName: string;
+  designation: string;
+  organization: string;
+  location?: string;
+  /** Optional verified portrait path (e.g. "/images/testimonials/doctor.jpg"). Omit while unverified. */
+  portraitSrc?: string;
+  portraitAlt?: string;
+  /** Set to false once replaced with a verified customer testimonial. */
+  isPlaceholder: boolean;
+}
+
 export interface FaqItem {
   id: string;
   question: string;
@@ -244,6 +259,62 @@ export const EMPOWERMENT_CONTENT = {
   headingLine2: "Power to every Medico!",
   line1: "Most clinics don't lose patients.",
   line2: "They lose intent.",
+};
+
+/**
+ * Editable Testimonial Content.
+ * IMPORTANT: No verified customer testimonials are present in the live CLINQO source site yet.
+ * Replace each placeholder item below with verified customer quotes, names, clinics, and portraits,
+ * and set `isPlaceholder: false` before publishing live endorsements.
+ */
+export const TESTIMONIALS_CONTENT = {
+  eyebrow: "REAL EXPERIENCES",
+  heading: "Voices Behind Better Healthcare",
+  description:
+    "Discover how better clinic workflows create better experiences for doctors, staff and patients.",
+  placeholderNotice:
+    "Editable development placeholder — replace with verified clinic feedback prior to launch.",
+  items: [
+    {
+      id: "voice-01",
+      perspective: "Consulting Physician",
+      quote:
+        "[Editable Placeholder — Doctor Quote] Replace this copy with a verified doctor's own words on stepping into OPD sessions with clearer queue visibility and fewer front-desk interruptions.",
+      authorName: "[Verified Doctor Name]",
+      designation: "[Medical Specialty / Designation]",
+      organization: "[Verified Clinic or Hospital Name]",
+      location: "[City]",
+      portraitSrc: undefined,
+      portraitAlt: "Verified doctor portrait placeholder",
+      isPlaceholder: true,
+    },
+    {
+      id: "voice-02",
+      perspective: "Clinic Operations",
+      quote:
+        "[Editable Placeholder — Clinic Owner Quote] Replace this copy with verified owner feedback on how unified appointment booking and follow-up tracking bring calmer structure to daily operations.",
+      authorName: "[Verified Clinic Owner Name]",
+      designation: "[Founder / Medical Director]",
+      organization: "[Verified Clinic Name]",
+      location: "[City]",
+      portraitSrc: undefined,
+      portraitAlt: "Verified clinic owner portrait placeholder",
+      isPlaceholder: true,
+    },
+    {
+      id: "voice-03",
+      perspective: "Front-Office Team",
+      quote:
+        "[Editable Placeholder — Front-Desk Quote] Replace this copy with verified staff feedback on handling patient enquiries, walk-in check-ins, and timely reminders during peak clinic hours.",
+      authorName: "[Verified Coordinator Name]",
+      designation: "[Front-Office Lead / Practice Manager]",
+      organization: "[Verified Practice Name]",
+      location: "[City]",
+      portraitSrc: undefined,
+      portraitAlt: "Verified coordinator portrait placeholder",
+      isPlaceholder: true,
+    },
+  ] as TestimonialItem[],
 };
 
 export const FAQ_CONTENT = {

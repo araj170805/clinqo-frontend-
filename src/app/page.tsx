@@ -5,6 +5,7 @@ import { AboutOverviewSection } from "@/components/AboutOverviewSection";
 import { ProblemsSection } from "@/components/ProblemsSection";
 import { CoverageSection } from "@/components/CoverageSection";
 import { BrandStorySection } from "@/components/BrandStorySection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { FaqSection } from "@/components/FaqSection";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function HomePage() {
       <ProblemsSection />
       <CoverageSection />
       <BrandStorySection />
+      <TestimonialsSection />
       <FaqSection />
     </SiteShell>
   );
