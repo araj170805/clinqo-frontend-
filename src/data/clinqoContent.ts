@@ -73,6 +73,8 @@ export interface TestimonialItem {
   /** Optional verified portrait path (e.g. "/images/testimonials/doctor.jpg"). Omit while unverified. */
   portraitSrc?: string;
   portraitAlt?: string;
+  /** Optional verified clinic logo path. Omit while unverified. */
+  clinicLogoSrc?: string;
   /** Set to false once replaced with a verified customer testimonial. */
   isPlaceholder: boolean;
 }
@@ -269,49 +271,80 @@ export const EMPOWERMENT_CONTENT = {
  */
 export const TESTIMONIALS_CONTENT = {
   eyebrow: "REAL EXPERIENCES",
-  heading: "Voices Behind Better Healthcare",
+  heading: "Trusted by the People Behind Better Healthcare",
   description:
-    "Discover how better clinic workflows create better experiences for doctors, staff and patients.",
+    "Real experiences from the people working to make everyday clinic operations simpler.",
   placeholderNotice:
-    "Editable development placeholder — replace with verified clinic feedback prior to launch.",
+    "Editable development placeholders — replace with verified customer quotes, clinics, and portraits before publishing.",
   items: [
     {
       id: "voice-01",
       perspective: "Consulting Physician",
       quote:
-        "[Editable Placeholder — Doctor Quote] Replace this copy with a verified doctor's own words on stepping into OPD sessions with clearer queue visibility and fewer front-desk interruptions.",
+        "[Editable Placeholder — Doctor Quote] Replace this with a verified doctor's quotation describing how clearer OPD queue visibility and pre-visit preparation support daily consultations.",
       authorName: "[Verified Doctor Name]",
       designation: "[Medical Specialty / Designation]",
       organization: "[Verified Clinic or Hospital Name]",
       location: "[City]",
       portraitSrc: undefined,
-      portraitAlt: "Verified doctor portrait placeholder",
+      portraitAlt: "Verified doctor portrait slot",
+      clinicLogoSrc: undefined,
       isPlaceholder: true,
     },
     {
       id: "voice-02",
-      perspective: "Clinic Operations",
+      perspective: "Clinic Director",
       quote:
-        "[Editable Placeholder — Clinic Owner Quote] Replace this copy with verified owner feedback on how unified appointment booking and follow-up tracking bring calmer structure to daily operations.",
+        "[Editable Placeholder — Clinic Owner Quote] Replace this with verified owner feedback on bringing enquiries, bookings, and clinic coordination together into one calm workflow.",
       authorName: "[Verified Clinic Owner Name]",
       designation: "[Founder / Medical Director]",
       organization: "[Verified Clinic Name]",
       location: "[City]",
       portraitSrc: undefined,
-      portraitAlt: "Verified clinic owner portrait placeholder",
+      portraitAlt: "Verified clinic owner portrait slot",
+      clinicLogoSrc: undefined,
       isPlaceholder: true,
     },
     {
       id: "voice-03",
-      perspective: "Front-Office Team",
+      perspective: "Front-Office Lead",
       quote:
-        "[Editable Placeholder — Front-Desk Quote] Replace this copy with verified staff feedback on handling patient enquiries, walk-in check-ins, and timely reminders during peak clinic hours.",
+        "[Editable Placeholder — Reception Quote] Replace this with verified front-desk staff feedback on managing patient calls, walk-in check-ins, and updates during busy OPD hours.",
       authorName: "[Verified Coordinator Name]",
       designation: "[Front-Office Lead / Practice Manager]",
       organization: "[Verified Practice Name]",
       location: "[City]",
       portraitSrc: undefined,
-      portraitAlt: "Verified coordinator portrait placeholder",
+      portraitAlt: "Verified coordinator portrait slot",
+      clinicLogoSrc: undefined,
+      isPlaceholder: true,
+    },
+    {
+      id: "voice-04",
+      perspective: "Specialty Practice",
+      quote:
+        "[Editable Placeholder — Multi-Doctor Quote] Replace this with verified team feedback on coordinating doctor schedules and reducing handoff gaps across consultation rooms.",
+      authorName: "[Verified Specialist Name]",
+      designation: "[Lead Consultant]",
+      organization: "[Verified Specialty Center]",
+      location: "[City]",
+      portraitSrc: undefined,
+      portraitAlt: "Verified specialist portrait slot",
+      clinicLogoSrc: undefined,
+      isPlaceholder: true,
+    },
+    {
+      id: "voice-05",
+      perspective: "Patient Care Desk",
+      quote:
+        "[Editable Placeholder — Follow-Up Quote] Replace this with verified clinic feedback on keeping appointment confirmations and scheduled follow-ups consistent for returning patients.",
+      authorName: "[Verified Operations Lead]",
+      designation: "[Clinic Operations Manager]",
+      organization: "[Verified Care Clinic]",
+      location: "[City]",
+      portraitSrc: undefined,
+      portraitAlt: "Verified operations manager portrait slot",
+      clinicLogoSrc: undefined,
       isPlaceholder: true,
     },
   ] as TestimonialItem[],
