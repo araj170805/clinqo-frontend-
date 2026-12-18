@@ -217,8 +217,8 @@ export function HowItWorksClient() {
   const mobileWorkflowRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
 
-  const isDiagramInView = useInView(diagramRef, { once: false, amount: 0.22 });
-  const isMobileInView = useInView(mobileWorkflowRef, { once: false, amount: 0.12 });
+  const isDiagramInView = useInView(diagramRef, { once: false, amount: 0.08 });
+  const isMobileInView = useInView(mobileWorkflowRef, { once: false, amount: 0.05 });
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
