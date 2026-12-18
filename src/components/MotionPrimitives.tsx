@@ -23,6 +23,7 @@ interface SectionAtmosphereProps {
 /**
  * Shared atmospheric wrapper matching the Hero's white canvas,
  * soft coral-red & royal-blue diffused light, and clean section dissolves.
+ * Uses overflow-x-clip so position:sticky works reliably inside.
  */
 export function SectionAtmosphere({
   variant = "white",
@@ -92,8 +93,7 @@ interface IconTileProps {
 }
 
 /**
- * Unified Lucide icon container across all pages and cards:
- * consistent 40x40 rounded-xl geometry, 1.75px stroke weight, and subtle hover polish.
+ * Unified Lucide icon container across all pages and cards.
  */
 export function IconTile({
   icon: Icon,
@@ -120,6 +120,45 @@ export function IconTile({
   );
 }
 
+interface RevealBlockProps extends HTMLMotionProps<"div"> {
+  children: React.ReactNode;
+  delay?: number;
+  yOffset?: number;
+  className?: string;
+}
+
+/**
+ * Bi-directional viewport reveal for headings and supporting copy.
+ * Uses amount: "some" with once: false so it plays when entering from either
+ * scroll direction, never restarts while visible, and resets only when fully out of view.
+ */
+export function RevealBlock({
+  children,
+  delay = 0,
+  yOffset = 22,
+  className = "",
+  ...rest
+}: RevealBlockProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: "some" }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : 0.6,
+        delay: prefersReducedMotion ? 0 : delay,
+        ease: SMOOTH_EASE,
+      }}
+      className={className}
+      {...rest}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 interface ProgressiveCardProps extends HTMLMotionProps<"article"> {
   children: React.ReactNode;
   index?: number;
@@ -128,7 +167,8 @@ interface ProgressiveCardProps extends HTMLMotionProps<"article"> {
 }
 
 /**
- * Viewport-triggered progressive card entrance (0.65s, 0.1s stagger).
+ * Bi-directional progressive card reveal (Function Health / Neko Health inspired):
+ * Replays smoothly on scroll in both directions without oscillating while visible.
  */
 export function ProgressiveCard({
   children,
@@ -141,23 +181,23 @@ export function ProgressiveCard({
 
   const initialOffset =
     direction === "left"
-      ? { x: -18, y: 18 }
+      ? { x: -20, y: 20 }
       : direction === "right"
-      ? { x: 18, y: 18 }
-      : { x: 0, y: 24 };
+      ? { x: 20, y: 20 }
+      : { x: 0, y: 26 };
 
   return (
     <motion.article
       initial={
         prefersReducedMotion
           ? { opacity: 1 }
-          : { opacity: 0, scale: 0.96, ...initialOffset }
+          : { opacity: 0, scale: 0.955, ...initialOffset }
       }
       whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: "some", margin: "0px 0px -40px 0px" }}
+      viewport={{ once: false, amount: "some" }}
       transition={{
         duration: prefersReducedMotion ? 0 : 0.65,
-        delay: prefersReducedMotion ? 0 : (index % 3) * 0.1,
+        delay: prefersReducedMotion ? 0 : (index % 3) * 0.09,
         ease: SMOOTH_EASE,
       }}
       className={className}
@@ -175,6 +215,10 @@ interface CountUpProps {
   duration?: number;
 }
 
+/**
+ * Viewport-triggered metric count-up that resets when scrolled out of view
+ * and smoothly counts up again when re-entering from either direction.
+ */
 export function CountUp({
   value,
   suffix = "",
@@ -182,14 +226,18 @@ export function CountUp({
   duration = 0.85,
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: "some" });
+  const isInView = useInView(ref, { once: false, amount: "some" });
   const prefersReducedMotion = useReducedMotion();
   const [display, setDisplay] = useState(prefersReducedMotion ? value : 0);
 
   useEffect(() => {
-    if (!isInView) return;
     if (prefersReducedMotion) {
       setDisplay(value);
+      return;
+    }
+
+    if (!isInView) {
+      setDisplay(0);
       return;
     }
 

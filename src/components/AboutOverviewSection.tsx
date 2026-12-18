@@ -17,11 +17,14 @@ import {
   CountUp,
   IconTile,
   ProgressiveCard,
+  RevealBlock,
   SectionAtmosphere,
   SMOOTH_EASE,
 } from "./MotionPrimitives";
 
 function MetricVisual({ id }: { id: string }) {
+  const prefersReducedMotion = useReducedMotion();
+
   if (id === "no-shows") {
     return (
       <div className="mt-6 flex items-center justify-between rounded-xl border border-[#E4EAF3] bg-[#F7FAFF] px-4 py-3 font-ui">
@@ -40,9 +43,9 @@ function MetricVisual({ id }: { id: string }) {
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeDasharray="94.25"
-            initial={{ strokeDashoffset: 94.25 }}
+            initial={{ strokeDashoffset: prefersReducedMotion ? 94.25 * 0.7 : 94.25 }}
             whileInView={{ strokeDashoffset: 94.25 * 0.7 }}
-            viewport={{ once: true, amount: "some" }}
+            viewport={{ once: false, amount: "some" }}
             transition={{ duration: 0.9, ease: "easeOut" }}
           />
         </svg>
@@ -59,9 +62,9 @@ function MetricVisual({ id }: { id: string }) {
         </div>
         <div className="h-1.5 w-full rounded-full bg-white overflow-hidden border border-[#E4EAF3]">
           <motion.div
-            initial={{ width: "0%" }}
+            initial={{ width: prefersReducedMotion ? "86%" : "0%" }}
             whileInView={{ width: "86%" }}
-            viewport={{ once: true, amount: "some" }}
+            viewport={{ once: false, amount: "some" }}
             transition={{ duration: 0.85, ease: SMOOTH_EASE }}
             className="h-full rounded-full bg-[#174A9B]"
           />
@@ -100,49 +103,43 @@ export function AboutOverviewSection() {
         {/* Top Asymmetric Split: Editorial Copy + Clean Workflow Preview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7">
-            <motion.h2
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.65, ease: SMOOTH_EASE }}
-              className="type-section text-[#101B35]"
-            >
-              {ABOUT_OVERVIEW_CONTENT.heading}
-            </motion.h2>
+            <RevealBlock yOffset={22}>
+              <h2 className="type-section text-[#101B35]">
+                {ABOUT_OVERVIEW_CONTENT.heading}
+              </h2>
+            </RevealBlock>
 
-            <motion.p
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.6, delay: 0.1, ease: SMOOTH_EASE }}
-              className="mt-4 max-w-[540px] type-body text-[#5B6579]"
-            >
-              {ABOUT_OVERVIEW_CONTENT.paragraph}
-            </motion.p>
+            <RevealBlock delay={0.1} yOffset={16}>
+              <p className="mt-4 max-w-[540px] type-body text-[#5B6579]">
+                {ABOUT_OVERVIEW_CONTENT.paragraph}
+              </p>
+            </RevealBlock>
 
-            <motion.div
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.6, delay: 0.18, ease: SMOOTH_EASE }}
-              className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
-            >
-              <Link
-                href={ABOUT_OVERVIEW_CONTENT.primaryCta.href}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#E4EAF3] bg-white px-6 py-3 text-[14px] font-semibold text-[#101B35] shadow-xenity-pill transition-all duration-300 hover:border-[#174A9B]/30 hover:text-[#174A9B] hover:-translate-y-0.5"
-              >
-                <Play className="h-3.5 w-3.5 text-[#E66B70] transition-transform duration-300 group-hover:scale-110" strokeWidth={2} />
-                <span>{ABOUT_OVERVIEW_CONTENT.primaryCta.label}</span>
-              </Link>
+            <RevealBlock delay={0.18} yOffset={16}>
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <Link
+                  href={ABOUT_OVERVIEW_CONTENT.primaryCta.href}
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#E4EAF3] bg-white px-6 py-3 text-[14px] font-semibold text-[#101B35] shadow-xenity-pill transition-all duration-300 hover:border-[#174A9B]/30 hover:text-[#174A9B] hover:-translate-y-0.5"
+                >
+                  <Play
+                    className="h-3.5 w-3.5 text-[#E66B70] transition-transform duration-300 group-hover:scale-110"
+                    strokeWidth={2}
+                  />
+                  <span>{ABOUT_OVERVIEW_CONTENT.primaryCta.label}</span>
+                </Link>
 
-              <Link
-                href={ABOUT_OVERVIEW_CONTENT.secondaryCta.href}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#174A9B] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(23,74,155,0.42)] transition-all duration-300 hover:bg-[#101B35] hover:-translate-y-0.5"
-              >
-                <span>{ABOUT_OVERVIEW_CONTENT.secondaryCta.label}</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
-              </Link>
-            </motion.div>
+                <Link
+                  href={ABOUT_OVERVIEW_CONTENT.secondaryCta.href}
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#174A9B] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(23,74,155,0.42)] transition-all duration-300 hover:bg-[#101B35] hover:-translate-y-0.5"
+                >
+                  <span>{ABOUT_OVERVIEW_CONTENT.secondaryCta.label}</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.75}
+                  />
+                </Link>
+              </div>
+            </RevealBlock>
           </div>
 
           {/* Right Frosted Unified Workflow Card */}
@@ -151,18 +148,18 @@ export function AboutOverviewSection() {
               initial={
                 prefersReducedMotion
                   ? { opacity: 1 }
-                  : { opacity: 0, y: 24, scale: 0.97 }
+                  : { opacity: 0, y: 24, scale: 0.965 }
               }
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.65, delay: 0.12, ease: SMOOTH_EASE }}
+              viewport={{ once: false, amount: "some" }}
+              transition={{ duration: 0.65, delay: 0.1, ease: SMOOTH_EASE }}
               className="rounded-[24px] border border-[#E4EAF3] bg-white/95 p-6 shadow-xenity-frame font-ui"
             >
               <div className="flex items-center justify-between border-b border-[#E4EAF3] pb-3.5">
                 <span className="text-[12.5px] font-semibold text-[#101B35]">
                   Intelligent Front-Office Flow
                 </span>
-                <span className="rounded-full bg-[#F4F7FC] border border-[#E4EAF3] px-2.5 py-0.5 text-[11px] font-semibold text-[#174A9B]">
+                <span className="rounded-full bg-[#EAF5FF] border border-[#D4E6FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#174A9B]">
                   Single System
                 </span>
               </div>
@@ -190,12 +187,12 @@ export function AboutOverviewSection() {
                 ].map((row, idx) => (
                   <motion.div
                     key={row.title}
-                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 14 }}
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 16 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: "some" }}
+                    viewport={{ once: false, amount: "some" }}
                     transition={{
                       duration: 0.45,
-                      delay: prefersReducedMotion ? 0 : 0.2 + idx * 0.08,
+                      delay: prefersReducedMotion ? 0 : 0.16 + idx * 0.08,
                       ease: SMOOTH_EASE,
                     }}
                     className="flex items-center justify-between gap-3 rounded-xl border border-[#E4EAF3] bg-[#F7FAFF] px-3.5 py-3"

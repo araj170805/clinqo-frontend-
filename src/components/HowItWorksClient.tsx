@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import {
   UserPlus,
   MessageSquare,
@@ -19,6 +19,7 @@ import { ClinQoLogo } from "./ClinQoLogo";
 import {
   IconTile,
   ProgressiveCard,
+  RevealBlock,
   SectionAtmosphere,
   SectionBadge,
   SMOOTH_EASE,
@@ -60,7 +61,10 @@ function StepVisual({ visualType }: { visualType: HowItWorksStep["visualType"] }
                   </p>
                   <p className="text-[11.5px] text-[#5B6579]">{item.meta}</p>
                 </div>
-                <CheckCircle2 className="h-4 w-4 text-[#174A9B] shrink-0" strokeWidth={1.75} />
+                <CheckCircle2
+                  className="h-4 w-4 text-[#174A9B] shrink-0"
+                  strokeWidth={1.75}
+                />
               </div>
             ))}
           </div>
@@ -209,6 +213,12 @@ function StepVisual({ visualType }: { visualType: HowItWorksStep["visualType"] }
 
 export function HowItWorksClient() {
   const prefersReducedMotion = useReducedMotion();
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 0.72", "end 0.78"],
+  });
+  const spineScaleY = useTransform(scrollYProgress, [0, 1], [0.05, 1]);
 
   return (
     <>
@@ -227,34 +237,24 @@ export function HowItWorksClient() {
         />
 
         <div className="relative z-10 mx-auto max-w-[780px] px-4 sm:px-6 text-center">
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: SMOOTH_EASE }}
-          >
+          <RevealBlock yOffset={12}>
             <SectionBadge>{HOW_IT_WORKS_PAGE.eyebrow}</SectionBadge>
-          </motion.div>
+          </RevealBlock>
 
-          <motion.h1
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: SMOOTH_EASE }}
-            className="mt-5 type-hero text-[#101B35]"
-          >
-            {HOW_IT_WORKS_PAGE.heading}
-          </motion.h1>
+          <RevealBlock delay={0.08} yOffset={18}>
+            <h1 className="mt-5 type-hero text-[#101B35]">
+              {HOW_IT_WORKS_PAGE.heading}
+            </h1>
+          </RevealBlock>
 
-          <motion.p
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: SMOOTH_EASE }}
-            className="mx-auto mt-4 max-w-[600px] type-body text-[#5B6579]"
-          >
-            {HOW_IT_WORKS_PAGE.subtitle}
-          </motion.p>
+          <RevealBlock delay={0.16} yOffset={14}>
+            <p className="mx-auto mt-4 max-w-[600px] type-body text-[#5B6579]">
+              {HOW_IT_WORKS_PAGE.subtitle}
+            </p>
+          </RevealBlock>
         </div>
 
-        {/* Circular / Radial Workflow Diagram (Desktop) */}
+        {/* Circular / Radial Workflow Diagram (Desktop, replays on viewport entry) */}
         <div className="relative z-10 mx-auto mt-14 max-w-[1040px] px-4 hidden lg:block">
           <div className="relative mx-auto h-[520px] w-full rounded-[28px] border border-white/90 bg-white/85 backdrop-blur-xl shadow-xenity-frame overflow-hidden flex items-center justify-center">
             <svg
@@ -274,11 +274,12 @@ export function HowItWorksClient() {
                   key={d}
                   d={d}
                   stroke={idx % 2 === 0 ? "#174A9B" : "#E66B70"}
-                  strokeOpacity="0.22"
+                  strokeOpacity="0.24"
                   strokeWidth="1.5"
                   strokeDasharray="4 4"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
+                  initial={{ pathLength: prefersReducedMotion ? 1 : 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: false, amount: "some" }}
                   transition={{
                     duration: 0.7,
                     delay: 0.08 + idx * 0.06,
@@ -312,8 +313,9 @@ export function HowItWorksClient() {
 
             {/* Central ClinQo Core Hub */}
             <motion.div
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: false, amount: "some" }}
               transition={{ duration: 0.55, ease: SMOOTH_EASE }}
               className="relative z-10 flex flex-col items-center justify-center h-[132px] w-[132px] rounded-full border border-[#E4EAF3] bg-white shadow-xenity-frame text-center p-4"
             >
@@ -342,12 +344,13 @@ export function HowItWorksClient() {
                   initial={
                     prefersReducedMotion
                       ? { opacity: 1 }
-                      : { opacity: 0, scale: 0.94, y: 10 }
+                      : { opacity: 0, scale: 0.93, y: 12 }
                   }
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: false, amount: "some" }}
                   transition={{
                     duration: 0.5,
-                    delay: prefersReducedMotion ? 0 : 0.08 + i * 0.06,
+                    delay: prefersReducedMotion ? 0 : 0.08 + i * 0.07,
                     ease: SMOOTH_EASE,
                   }}
                   className={`group absolute ${positions[i]} z-20 flex items-center gap-3 rounded-2xl border border-[#E4EAF3] bg-white px-4 py-3 shadow-xenity-pill transition-all duration-300 hover:-translate-y-0.5 hover:border-[#174A9B]/35 w-[272px] min-h-[70px]`}
@@ -368,112 +371,133 @@ export function HowItWorksClient() {
         </div>
       </section>
 
-      {/* Clean Alternating 6-Step Editorial Walkthrough */}
+      {/* Scroll-Driven Connected 6-Step Editorial Walkthrough */}
       <SectionAtmosphere
         variant="ice"
         coralPosition="left"
         bluePosition="right"
         className="py-20 sm:py-28"
       >
-        <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8 space-y-7">
-          {HOW_IT_WORKS_PAGE.steps.map((step, idx) => {
-            const Icon = STEP_ICONS[idx];
-            const isReversed = idx % 2 === 1;
-            return (
-              <ProgressiveCard
-                id={`step-${step.stepNumber}`}
-                key={step.stepNumber}
-                index={idx}
-                direction={isReversed ? "right" : "left"}
-                className="clinqo-card group rounded-[24px] p-6 sm:p-9"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                  <div
-                    className={`lg:col-span-6 ${
-                      isReversed ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <div className="inline-flex items-center gap-3">
-                      <IconTile icon={Icon} />
-                      <span className="text-[12px] font-bold tracking-[0.08em] text-[#E66B70]">
-                        STEP {step.stepNumber}
-                      </span>
-                    </div>
-
-                    <h2 className="mt-5 type-subsection text-[#101B35]">
-                      {step.title}
-                    </h2>
-
-                    <p className="mt-3 type-body text-[#5B6579]">
-                      {step.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap items-center gap-3">
-                      {step.primaryButton && (
-                        <Link
-                          href={step.primaryButton.href}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#101B35] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#174A9B]"
-                        >
-                          <span>{step.primaryButton.label}</span>
-                          <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-                        </Link>
-                      )}
-                      {step.secondaryButton && (
-                        <Link
-                          href={step.secondaryButton.href}
-                          className="inline-flex items-center rounded-full border border-[#E4EAF3] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#101B35] transition hover:border-[#174A9B]/30 hover:text-[#174A9B]"
-                        >
-                          {step.secondaryButton.label}
-                        </Link>
-                      )}
-                      {step.link && (
-                        <Link
-                          href={step.link.href}
-                          className="inline-flex items-center text-[14px] font-semibold text-[#174A9B] hover:text-[#101B35] transition-colors"
-                        >
-                          {step.link.label}
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-
-                  <div
-                    className={`lg:col-span-6 ${
-                      isReversed ? "lg:order-1" : "lg:order-2"
-                    }`}
-                  >
-                    <StepVisual visualType={step.visualType} />
-                  </div>
-                </div>
-              </ProgressiveCard>
-            );
-          })}
-
-          {/* Bottom CTA Banner */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.6, ease: SMOOTH_EASE }}
-            className="rounded-[24px] border border-[#E4EAF3] bg-white p-8 sm:p-10 shadow-xenity-frame flex flex-col sm:flex-row items-center justify-between gap-6"
+        <div ref={timelineRef} className="relative mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8">
+          {/* Scroll-Progress Connecting Spine (Desktop left rail) */}
+          <div
+            aria-hidden="true"
+            className="hidden xl:block absolute left-8 top-10 bottom-44 w-[2px] bg-[#E4EAF3]"
           >
-            <div className="flex items-center gap-3">
-              <h2 className="type-subsection text-[#101B35]">
-                {HOW_IT_WORKS_PAGE.bottomBanner.heading}
-              </h2>
-              <ArrowUpRight className="h-5 w-5 text-[#E66B70]" strokeWidth={2} />
-            </div>
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? { scaleY: 1 }
+                  : { scaleY: spineScaleY, transformOrigin: "top" }
+              }
+              className="w-full h-full bg-gradient-to-b from-[#174A9B] via-[#5B94E5] to-[#E66B70]"
+            />
+          </div>
 
-            <a
-              href={HOW_IT_WORKS_PAGE.bottomBanner.ctaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#174A9B] px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-[#101B35]"
-            >
-              <Play className="h-4 w-4" strokeWidth={2} />
-              <span>{HOW_IT_WORKS_PAGE.bottomBanner.ctaLabel}</span>
-            </a>
-          </motion.div>
+          <div className="space-y-7 xl:pl-12">
+            {HOW_IT_WORKS_PAGE.steps.map((step, idx) => {
+              const Icon = STEP_ICONS[idx];
+              const isReversed = idx % 2 === 1;
+              return (
+                <ProgressiveCard
+                  id={`step-${step.stepNumber}`}
+                  key={step.stepNumber}
+                  index={idx}
+                  direction={isReversed ? "right" : "left"}
+                  className="clinqo-card group relative rounded-[24px] p-6 sm:p-9"
+                >
+                  {/* Numbered Timeline Node on Spine */}
+                  <span
+                    aria-hidden="true"
+                    className="hidden xl:flex absolute -left-[62px] top-1/2 -translate-y-1/2 h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[#174A9B] font-ui text-[10px] font-bold text-white shadow-sm"
+                  >
+                    {step.stepNumber}
+                  </span>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div
+                      className={`lg:col-span-6 ${
+                        isReversed ? "lg:order-2" : "lg:order-1"
+                      }`}
+                    >
+                      <div className="inline-flex items-center gap-3">
+                        <IconTile icon={Icon} />
+                        <span className="text-[12px] font-bold tracking-[0.08em] text-[#E66B70]">
+                          STEP {step.stepNumber}
+                        </span>
+                      </div>
+
+                      <h2 className="mt-5 type-subsection text-[#101B35]">
+                        {step.title}
+                      </h2>
+
+                      <p className="mt-3 type-body text-[#5B6579]">
+                        {step.description}
+                      </p>
+
+                      <div className="mt-6 flex flex-wrap items-center gap-3">
+                        {step.primaryButton && (
+                          <Link
+                            href={step.primaryButton.href}
+                            className="inline-flex items-center gap-2 rounded-full bg-[#101B35] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#174A9B]"
+                          >
+                            <span>{step.primaryButton.label}</span>
+                            <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                          </Link>
+                        )}
+                        {step.secondaryButton && (
+                          <Link
+                            href={step.secondaryButton.href}
+                            className="inline-flex items-center rounded-full border border-[#E4EAF3] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#101B35] transition hover:border-[#174A9B]/30 hover:text-[#174A9B]"
+                          >
+                            {step.secondaryButton.label}
+                          </Link>
+                        )}
+                        {step.link && (
+                          <Link
+                            href={step.link.href}
+                            className="inline-flex items-center text-[14px] font-semibold text-[#174A9B] hover:text-[#101B35] transition-colors"
+                          >
+                            {step.link.label}
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+
+                    <div
+                      className={`lg:col-span-6 ${
+                        isReversed ? "lg:order-1" : "lg:order-2"
+                      }`}
+                    >
+                      <StepVisual visualType={step.visualType} />
+                    </div>
+                  </div>
+                </ProgressiveCard>
+              );
+            })}
+
+            {/* Bottom CTA Banner */}
+            <RevealBlock yOffset={18}>
+              <div className="rounded-[24px] border border-[#E4EAF3] bg-white p-8 sm:p-10 shadow-xenity-frame flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div className="flex items-center gap-3">
+                  <h2 className="type-subsection text-[#101B35]">
+                    {HOW_IT_WORKS_PAGE.bottomBanner.heading}
+                  </h2>
+                  <ArrowUpRight className="h-5 w-5 text-[#E66B70]" strokeWidth={2} />
+                </div>
+
+                <a
+                  href={HOW_IT_WORKS_PAGE.bottomBanner.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#174A9B] px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-[#101B35]"
+                >
+                  <Play className="h-4 w-4" strokeWidth={2} />
+                  <span>{HOW_IT_WORKS_PAGE.bottomBanner.ctaLabel}</span>
+                </a>
+              </div>
+            </RevealBlock>
+          </div>
         </div>
       </SectionAtmosphere>
     </>

@@ -13,11 +13,13 @@ import {
   BarChart3,
   ArrowUpRight,
   Check,
+  Clock,
 } from "lucide-react";
 import { PRODUCTS_PAGE } from "@/data/clinqoContent";
 import {
   IconTile,
   ProgressiveCard,
+  RevealBlock,
   SectionAtmosphere,
   SectionBadge,
   SMOOTH_EASE,
@@ -37,10 +39,12 @@ function ProductShowcasePreview({ id }: { id: string }) {
   switch (id) {
     case "smart-queue-manager":
       return (
-        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-3">
+        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-3.5">
           <div className="flex items-center justify-between text-[11.5px] font-semibold text-[#174A9B]">
             <span>Smart Queue Display</span>
-            <span className="text-[#E66B70]">Live Sync</span>
+            <span className="rounded-full bg-[#FDF2F2] border border-[#F6DADC] px-2.5 py-0.5 text-[10.5px] text-[#E66B70]">
+              Priority &amp; Walk-in Controls
+            </span>
           </div>
           <div className="grid grid-cols-3 gap-2.5 text-center">
             {["#13 Done", "#14 In OPD", "#15 Next"].map((t, i) => (
@@ -48,13 +52,17 @@ function ProductShowcasePreview({ id }: { id: string }) {
                 key={t}
                 className={`rounded-xl py-3 text-[12px] font-semibold ${
                   i === 1
-                    ? "bg-[#174A9B] text-white"
+                    ? "bg-[#174A9B] text-white shadow-sm"
                     : "bg-white border border-[#E4EAF3] text-[#101B35]"
                 }`}
               >
                 {t}
               </div>
             ))}
+          </div>
+          <div className="flex items-center justify-between rounded-xl bg-white border border-[#E4EAF3] px-3.5 py-2.5 text-[11.5px]">
+            <span className="text-[#5B6579]">Walk-in Manual Onboarding</span>
+            <span className="font-semibold text-[#174A9B]">Token #16 Ready</span>
           </div>
         </div>
       );
@@ -64,104 +72,134 @@ function ProductShowcasePreview({ id }: { id: string }) {
         <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-2.5">
           <div className="flex items-center justify-between text-[11.5px] font-semibold text-[#174A9B]">
             <span>WhatsApp Booking Thread</span>
-            <span>24/7 Active</span>
+            <span>No App Download</span>
           </div>
           <div className="rounded-xl bg-white border border-[#E4EAF3] px-3.5 py-2.5 text-[12px] text-[#101B35]">
-            Patient: &ldquo;Book Dr. Sharma • Tomorrow 5 PM&rdquo;
+            Patient: &ldquo;Book Dr. Sharma • Tomorrow 5:00 PM&rdquo;
           </div>
-          <div className="rounded-xl bg-[#174A9B]/[0.08] px-3.5 py-2.5 text-[12px] font-medium text-[#174A9B]">
-            ClinQo: Confirmed • Token #18 synced to Dashboard
+          <div className="rounded-xl bg-[#174A9B]/[0.08] border border-[#174A9B]/15 px-3.5 py-2.5 text-[12px] font-medium text-[#174A9B]">
+            ClinQo: Auto-confirmed • Synced to single clinic dashboard
           </div>
         </div>
       );
 
     case "doctors-portal":
       return (
-        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-2.5">
+        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-3">
           <div className="flex items-center justify-between text-[11.5px] font-semibold text-[#174A9B]">
-            <span>Doctor&apos;s Console</span>
-            <span>e-Rx + Paper Rx</span>
+            <span>Doctor&apos;s Portal</span>
+            <span>e-Rx &amp; Paper Rx Support</span>
           </div>
           <div className="flex items-center justify-between rounded-xl bg-white border border-[#E4EAF3] p-3.5">
             <div>
               <p className="text-[12.5px] font-semibold text-[#101B35]">
                 Token #14 • Ananya Verma
               </p>
-              <p className="text-[11px] text-[#5B6579]">History &amp; Rx ready</p>
+              <p className="text-[11px] text-[#5B6579]">Patient history at a glance</p>
             </div>
             <span className="rounded-lg bg-[#174A9B] px-3 py-1 text-[11px] font-semibold text-white">
               Complete
             </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-[11px] font-semibold text-center">
+            <div className="rounded-lg bg-white border border-[#E4EAF3] py-2 text-[#174A9B]">
+              e-Rx Module
+            </div>
+            <div className="rounded-lg bg-white border border-[#E4EAF3] py-2 text-[#101B35]">
+              Paper Rx Flow
+            </div>
           </div>
         </div>
       );
 
     case "e-prescription-module":
       return (
-        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-2.5">
+        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-3">
           <div className="flex items-center justify-between text-[11.5px] font-semibold text-[#174A9B]">
             <span>e-Prescription Module</span>
             <span>Offline-Ready</span>
           </div>
-          <div className="flex items-center justify-between rounded-xl bg-white border border-[#E4EAF3] p-3.5">
-            <span className="text-[12px] font-medium text-[#101B35]">
-              Rx #402 • Drug DB verified
-            </span>
-            <span className="rounded-full bg-[#FDF2F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#E66B70]">
-              WhatsApp Share
-            </span>
+          <div className="rounded-xl bg-white border border-[#E4EAF3] p-3.5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[12px] font-semibold text-[#101B35]">
+                Rx #402 • Drug Database
+              </span>
+              <span className="rounded-full bg-[#FDF2F2] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#E66B70]">
+                Share via WhatsApp
+              </span>
+            </div>
+            <p className="text-[11px] text-[#5B6579]">
+              Save &amp; share prescriptions digitally without complexity.
+            </p>
           </div>
         </div>
       );
 
     case "clinic-signage-board":
       return (
-        <div className="rounded-2xl border border-[#E4EAF3] bg-[#101B35] p-5 font-ui text-white flex items-center justify-between">
-          <div>
-            <p className="text-[10.5px] tracking-[0.06em] text-white/65">
-              WAITING ROOM DISPLAY
-            </p>
-            <p className="mt-1 font-display text-[18px] font-bold">
-              Now Serving: #14
-            </p>
+        <div className="rounded-2xl border border-[#E4EAF3] bg-[#101B35] p-5 font-ui text-white space-y-3">
+          <div className="flex items-center justify-between text-[10.5px] tracking-[0.06em] text-white/65">
+            <span>WAITING ROOM TV DISPLAY</span>
+            <span>PLUG-AND-PLAY</span>
           </div>
-          <span className="rounded-lg bg-white/12 px-3 py-1.5 text-[11.5px] font-semibold">
-            Next: #15
-          </span>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[11px] text-white/70">NOW SERVING</p>
+              <p className="font-display text-[24px] font-bold">Token #14</p>
+            </div>
+            <div className="rounded-xl bg-white/10 px-4 py-2 text-right">
+              <p className="text-[10px] text-white/70">UP NEXT</p>
+              <p className="font-display text-[18px] font-bold text-[#EAF5FF]">#15</p>
+            </div>
+          </div>
         </div>
       );
 
     case "auto-reminders":
       return (
-        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui flex items-center justify-between">
-          <div>
-            <p className="text-[12.5px] font-semibold text-[#101B35]">
-              Automated WhatsApp Nudge
-            </p>
-            <p className="text-[11px] text-[#5B6579]">Custom timing &amp; recall</p>
+        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-2.5">
+          <div className="flex items-center justify-between text-[11.5px] font-semibold text-[#174A9B]">
+            <span>Auto Reminders Timeline</span>
+            <span>WhatsApp Nudges</span>
           </div>
-          <span className="rounded-full bg-white border border-[#E4EAF3] px-3 py-1 text-[11px] font-semibold text-[#174A9B]">
-            24h Sent
-          </span>
+          {[
+            { label: "Appointment Reminder", time: "Custom timing" },
+            { label: "Follow-up Nudge", time: "Scheduled recall" },
+          ].map((row) => (
+            <div
+              key={row.label}
+              className="flex items-center justify-between rounded-xl bg-white border border-[#E4EAF3] px-3.5 py-2.5"
+            >
+              <span className="flex items-center gap-2 text-[12px] font-medium text-[#101B35]">
+                <Clock className="h-3.5 w-3.5 text-[#E66B70]" strokeWidth={1.75} />
+                {row.label}
+              </span>
+              <span className="text-[11px] font-semibold text-[#174A9B]">
+                {row.time}
+              </span>
+            </div>
+          ))}
         </div>
       );
 
     default:
       return (
-        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui grid grid-cols-3 gap-2.5 text-center">
-          {[
-            { k: "Footfall", v: "328" },
-            { k: "OPD Fill", v: "88%" },
-            { k: "No-Shows", v: "-30%" },
-          ].map((stat) => (
-            <div
-              key={stat.k}
-              className="rounded-xl bg-white border border-[#E4EAF3] py-2.5"
-            >
-              <p className="text-[10.5px] text-[#5B6579]">{stat.k}</p>
-              <p className="text-[13.5px] font-bold text-[#174A9B]">{stat.v}</p>
-            </div>
-          ))}
+        <div className="rounded-2xl border border-[#E4EAF3] bg-[#F7FAFF] p-5 font-ui space-y-3">
+          <div className="flex items-center justify-between text-[11.5px] font-semibold text-[#174A9B]">
+            <span>Clinic Analytics</span>
+            <span>Daily &amp; Weekly Reports</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2.5 text-center">
+            {["Footfall", "OPD Peak Hours", "No-Show Tracking"].map((metric) => (
+              <div
+                key={metric}
+                className="rounded-xl bg-white border border-[#E4EAF3] px-2 py-3"
+              >
+                <span className="block h-1.5 w-6 mx-auto rounded-full bg-[#174A9B] mb-2" />
+                <p className="text-[10.5px] font-semibold text-[#101B35]">{metric}</p>
+              </div>
+            ))}
+          </div>
         </div>
       );
   }
@@ -184,7 +222,7 @@ export function ProductsClient() {
           }
         }
       },
-      { rootMargin: "-35% 0px -45% 0px", threshold: 0.01 }
+      { rootMargin: "-30% 0px -45% 0px", threshold: 0.01 }
     );
 
     cardRefs.current.forEach((el) => {
@@ -213,35 +251,25 @@ export function ProductsClient() {
         />
 
         <div className="relative z-10 mx-auto max-w-[780px] px-4 sm:px-6 text-center">
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: SMOOTH_EASE }}
-          >
+          <RevealBlock yOffset={12}>
             <SectionBadge>{PRODUCTS_PAGE.eyebrow}</SectionBadge>
-          </motion.div>
+          </RevealBlock>
 
-          <motion.h1
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: SMOOTH_EASE }}
-            className="mt-5 type-hero text-[#101B35]"
-          >
-            {PRODUCTS_PAGE.heading}
-          </motion.h1>
+          <RevealBlock delay={0.08} yOffset={18}>
+            <h1 className="mt-5 type-hero text-[#101B35]">
+              {PRODUCTS_PAGE.heading}
+            </h1>
+          </RevealBlock>
 
-          <motion.p
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: SMOOTH_EASE }}
-            className="mx-auto mt-4 max-w-[620px] type-body text-[#5B6579]"
-          >
-            {PRODUCTS_PAGE.subtitle}
-          </motion.p>
+          <RevealBlock delay={0.16} yOffset={14}>
+            <p className="mx-auto mt-4 max-w-[620px] type-body text-[#5B6579]">
+              {PRODUCTS_PAGE.subtitle}
+            </p>
+          </RevealBlock>
         </div>
       </section>
 
-      {/* Sticky Storytelling Product Showcase (Non-duplicated visual stage + scrolling cards) */}
+      {/* Sticky Storytelling Product Showcase */}
       <SectionAtmosphere
         variant="ice"
         coralPosition="right"
@@ -250,7 +278,7 @@ export function ProductsClient() {
       >
         <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Sticky Left Visual Stage & Clean Index */}
+            {/* Sticky Left Visual Stage */}
             <div className="lg:col-span-5 lg:sticky lg:top-24">
               <div className="rounded-[24px] border border-[#E4EAF3] bg-white p-6 sm:p-7 shadow-xenity-frame">
                 <div className="flex items-center justify-between pb-4 border-b border-[#E4EAF3]">
@@ -265,10 +293,10 @@ export function ProductsClient() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeProduct.id}
-                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.25, ease: SMOOTH_EASE }}
+                    exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+                    transition={{ duration: 0.28, ease: SMOOTH_EASE }}
                     className="mt-5 space-y-5"
                   >
                     <h2 className="type-subsection text-[#101B35]">
@@ -278,7 +306,6 @@ export function ProductsClient() {
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Minimal Step Jump Links inside same unified card */}
                 <div className="mt-6 pt-5 border-t border-[#E4EAF3] hidden lg:flex flex-col gap-1">
                   {PRODUCTS_PAGE.items.map((product, i) => {
                     const isActive = i === activeIndex;
@@ -358,7 +385,10 @@ export function ProductsClient() {
                               key={feat}
                               className="flex items-center gap-2 text-[13.5px] font-medium text-[#101B35]"
                             >
-                              <Check className="h-3.5 w-3.5 text-[#174A9B] shrink-0" strokeWidth={2.2} />
+                              <Check
+                                className="h-3.5 w-3.5 text-[#174A9B] shrink-0"
+                                strokeWidth={2.2}
+                              />
                               <span>{feat}</span>
                             </li>
                           ))}
@@ -380,24 +410,20 @@ export function ProductsClient() {
           </div>
 
           {/* Bottom CTA Banner */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.6, ease: SMOOTH_EASE }}
-            className="mt-14 rounded-[24px] border border-[#E4EAF3] bg-white p-8 sm:p-10 shadow-xenity-frame flex flex-col sm:flex-row items-center justify-between gap-6"
-          >
-            <h2 className="type-subsection text-[#101B35] text-center sm:text-left">
-              {PRODUCTS_PAGE.bottomBanner.heading}
-            </h2>
-            <Link
-              href={PRODUCTS_PAGE.bottomBanner.ctaHref}
-              className="inline-flex items-center gap-2 rounded-full bg-[#101B35] px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-[#174A9B] shrink-0"
-            >
-              <span>{PRODUCTS_PAGE.bottomBanner.ctaLabel}</span>
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-            </Link>
-          </motion.div>
+          <RevealBlock yOffset={18}>
+            <div className="mt-14 rounded-[24px] border border-[#E4EAF3] bg-white p-8 sm:p-10 shadow-xenity-frame flex flex-col sm:flex-row items-center justify-between gap-6">
+              <h2 className="type-subsection text-[#101B35] text-center sm:text-left">
+                {PRODUCTS_PAGE.bottomBanner.heading}
+              </h2>
+              <Link
+                href={PRODUCTS_PAGE.bottomBanner.ctaHref}
+                className="inline-flex items-center gap-2 rounded-full bg-[#101B35] px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-[#174A9B] shrink-0"
+              >
+                <span>{PRODUCTS_PAGE.bottomBanner.ctaLabel}</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+            </div>
+          </RevealBlock>
         </div>
       </SectionAtmosphere>
     </>
